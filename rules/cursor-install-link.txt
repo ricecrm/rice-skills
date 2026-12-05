@@ -1,0 +1,1 @@
+cursor://anysphere.cursor-deeplink/mcp/install?name=rice&config=eyJ1cmwiOiJodHRwczovL21jcC5yaWNlY3JtLmFpL21jcCJ9

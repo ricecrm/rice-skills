@@ -1,0 +1,242 @@
+{
+  "version": "2026-12-05",
+  "note": "Replace [brackets] with your own details. Tool names are Rice MCP tools; tools outside Rice's core set are switched on automatically when needed.",
+  "prompts": [
+    {
+      "id": 1,
+      "category": "Get started",
+      "title": "See where my workspace stands",
+      "prompt": "What's in my Rice workspace? Show my plan, how many records I have against the free limit, and what I should do first.",
+      "tools": [
+        "get_workspace_status"
+      ],
+      "changes_data": false,
+      "note": "Read-only."
+    },
+    {
+      "id": 2,
+      "category": "Get started",
+      "title": "Look up a person or company",
+      "prompt": "Find [person or company] in Rice and show me everything: contact details, open deals, and the last few interactions.",
+      "tools": [
+        "search_records",
+        "get_contact",
+        "get_account",
+        "list_opportunities",
+        "list_activities"
+      ],
+      "changes_data": false,
+      "note": "Read-only."
+    },
+    {
+      "id": 3,
+      "category": "Get started",
+      "title": "Add a contact without making a duplicate",
+      "prompt": "Add [name], [title] at [company], [email] to my CRM. Check for duplicates first and tell me what you found before you create anything.",
+      "tools": [
+        "search_records",
+        "create_account",
+        "create_contact"
+      ],
+      "changes_data": true,
+      "note": "Searches first. Creates the contact (and the company only if it is new)."
+    },
+    {
+      "id": 4,
+      "category": "Meetings and follow-up",
+      "title": "Turn call notes into records",
+      "prompt": "Here are my notes from a call with [company]: [paste notes]. Show me what you would save (people, company, deal, amounts, dates) and ask me about anything unclear. Don't save until I say yes.",
+      "tools": [
+        "submit_source",
+        "commit_extraction"
+      ],
+      "changes_data": true,
+      "note": "Preview first. Amounts and close dates from an AI wait in Rice for your approval."
+    },
+    {
+      "id": 5,
+      "category": "Meetings and follow-up",
+      "title": "Log a call and set a reminder",
+      "prompt": "Log a 30 minute call with [person] today: [one-line summary]. Then remind me to send the proposal on Friday.",
+      "tools": [
+        "search_records",
+        "log_activity",
+        "create_task"
+      ],
+      "changes_data": true,
+      "note": "Writes one timeline entry and one task."
+    },
+    {
+      "id": 6,
+      "category": "Meetings and follow-up",
+      "title": "What's on my plate today",
+      "prompt": "What's due today and what's overdue? Group it by deal.",
+      "tools": [
+        "whats_due_today",
+        "list_tasks"
+      ],
+      "changes_data": false,
+      "note": "Read-only."
+    },
+    {
+      "id": 7,
+      "category": "Meetings and follow-up",
+      "title": "Catch me up on a customer",
+      "prompt": "Summarize what's happened with [company] in the last 30 days and suggest the next step.",
+      "tools": [
+        "search_records",
+        "list_activities",
+        "list_tasks",
+        "get_opportunity"
+      ],
+      "changes_data": false,
+      "note": "Read-only."
+    },
+    {
+      "id": 8,
+      "category": "Pipeline",
+      "title": "Weekly pipeline review",
+      "prompt": "Review my pipeline. What changed this week, and which three deals need my attention first? Give me one next action for each.",
+      "tools": [
+        "pipeline_report",
+        "deal_attention_report",
+        "aggregate_opportunities"
+      ],
+      "changes_data": false,
+      "note": "Read-only. Shows a report card, then a short summary."
+    },
+    {
+      "id": 9,
+      "category": "Pipeline",
+      "title": "Everything in one stage",
+      "prompt": "Show every open deal in [stage name] with the account, amount, close date, days in stage and next step.",
+      "tools": [
+        "list_pipelines",
+        "deals_by_stage_report"
+      ],
+      "changes_data": false,
+      "note": "Read-only."
+    },
+    {
+      "id": 10,
+      "category": "Pipeline",
+      "title": "Deals with no next step",
+      "prompt": "Which open deals have no next step, or no activity in the last 3 weeks? List them with the owner and what I should do.",
+      "tools": [
+        "list_opportunities",
+        "deal_attention_report"
+      ],
+      "changes_data": false,
+      "note": "Read-only."
+    },
+    {
+      "id": 11,
+      "category": "Pipeline",
+      "title": "Who sold the most",
+      "prompt": "Who closed the most revenue last quarter? Show it by rep, and compare with the quarter before.",
+      "tools": [
+        "aggregate_opportunities",
+        "rep_ranking_report"
+      ],
+      "changes_data": false,
+      "note": "Read-only. Totals come from one exact aggregation, not from adding up rows."
+    },
+    {
+      "id": 12,
+      "category": "Forecast",
+      "title": "Forecast and quota",
+      "prompt": "What's my forecast for this quarter? Show commit, best case and pipeline separately, and how far I am from quota.",
+      "tools": [
+        "forecast_report",
+        "get_quota"
+      ],
+      "changes_data": false,
+      "note": "Read-only."
+    },
+    {
+      "id": 13,
+      "category": "Forecast",
+      "title": "Save my quota",
+      "prompt": "My [quarter, for example Q4 2026] quota is [amount]. Save it and show me how I'm pacing against it.",
+      "tools": [
+        "set_quota",
+        "forecast_report"
+      ],
+      "changes_data": true,
+      "note": "Saves a quota only because you stated it."
+    },
+    {
+      "id": 14,
+      "category": "Forecast",
+      "title": "What changed since last week",
+      "prompt": "What changed in the forecast since last week? Show deals pulled in, slipped out, and any amount or category changes.",
+      "tools": [
+        "forecast_changes_report"
+      ],
+      "changes_data": false,
+      "note": "Read-only."
+    },
+    {
+      "id": 15,
+      "category": "Coaching",
+      "title": "Coach me on a deal",
+      "prompt": "How's the [deal or company] deal going, and what should I do next?",
+      "tools": [
+        "search_opportunities",
+        "get_opportunity",
+        "get_opportunity_coaching"
+      ],
+      "changes_data": false,
+      "note": "Read-only. Coaching is based on how your own won deals progressed; with little history it says so."
+    },
+    {
+      "id": 16,
+      "category": "Salesforce and imports",
+      "title": "See my Salesforce deals in Rice",
+      "prompt": "I'm moving from Salesforce. Connect Rice to my Salesforce so I can see my deals in Rice, read-only. Give me the link and tell me what happens next.",
+      "tools": [
+        "get_workspace_status",
+        "connect_salesforce"
+      ],
+      "changes_data": false,
+      "note": "Gives you a sign-in link. Rice only reads Salesforce and never writes to it."
+    },
+    {
+      "id": 17,
+      "category": "Salesforce and imports",
+      "title": "Import a CSV safely",
+      "prompt": "Import this CSV of [accounts, contacts or deals] (from Apollo, Clay, ZoomInfo or anywhere). Show me the preview, what matches and what's new, before you save anything.",
+      "tools": [
+        "list_import_targets",
+        "start_import",
+        "commit_import"
+      ],
+      "changes_data": true,
+      "note": "Preview first, then saves only after you agree. An import can be undone."
+    },
+    {
+      "id": 18,
+      "category": "Clean up",
+      "title": "Find duplicates",
+      "prompt": "Find duplicate [accounts, contacts or leads] in my CRM. Show me the groups worth merging and which record you'd keep. Don't merge anything yet.",
+      "tools": [
+        "find_duplicates",
+        "preview_merge"
+      ],
+      "changes_data": false,
+      "note": "Read-only until you say yes. Merges can be undone."
+    },
+    {
+      "id": 19,
+      "category": "Prospecting",
+      "title": "Find companies like my best customers",
+      "prompt": "Find 25 companies that match [describe your ideal customer: industry, size, region] and aren't already in my CRM. Show me the list before adding anything.",
+      "tools": [
+        "find_prospects",
+        "add_companies"
+      ],
+      "changes_data": true,
+      "note": "Saves a list for review and writes no records until you choose companies."
+    }
+  ]
+}
