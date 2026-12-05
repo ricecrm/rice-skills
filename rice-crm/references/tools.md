@@ -52,7 +52,7 @@ Rice lists 32 tools at the start of a connection, in two slightly different sets
 | `capture` (notes, emails, transcripts, spreadsheets into records) | `submit_source`, `commit_extraction`, `get_record_citations` |
 | `activity` | `log_meeting_notes`, `propose_deal_update`, `whats_due_today`, `get_activity`, `update_activity`, `update_task`, `list_notifications`, `mark_notifications_read` |
 | `deals` | `move_stage`, `suggest_stage`, `get_pipeline`, `define_stage`, `update_stage`, `preview_stage_remap`, `commit_stage_remap`, `get_close_policy`, `get_account_rollup`, `list_review_items` |
-| `reports` | `deal_attention_report`, `deals_by_stage_report`, `pipeline_by_quarter_report`, `time_in_stage_report`, `rep_ranking_report`, `rep_revenue_report`, `opportunity_duration_report`, `get_account_metrics_history`, `set_report_color` |
+| `reports` | `deal_attention_report`, `deals_by_stage_report`, `pipeline_by_quarter_report`, `time_in_stage_report`, `rep_ranking_report`, `rep_revenue_report`, `opportunity_duration_report`, `deal_duration_report`, `get_account_metrics_history`, `set_report_color` |
 | `forecasting` | `forecast_rollup_report`, `forecast_changes_report`, `adjust_forecast`, `set_quota`, `get_quota` |
 | `coaching` | `get_opportunity_coaching` (alias `get_deal_coaching`), `record_coaching_feedback` (alias `record_deal_coaching_feedback`) |
 | `leads` (16 tools) | `create_lead`, `get_lead`, `update_lead`, `list_leads`, `list_my_leads`, `search_leads`, `preview_lead_conversion`, `convert_lead`, `undo_lead_conversion`, `find_duplicates`, `preview_merge`, `merge_records`, `undo_merge`, `lead_report`, `import_salesforce_leads`, `commit_salesforce_lead_import` |
@@ -60,10 +60,10 @@ Rice lists 32 tools at the start of a connection, in two slightly different sets
 | `salesforce` | `connect_salesforce`, `disconnect_salesforce`, `salesforce_status`, `salesforce_export_guide`, `import_salesforce_export`, `get_salesforce_import`, `commit_salesforce_import`, `start_salesforce_sync`, `get_salesforce_sync_status`, `get_salesforce_sync_report`, `set_salesforce_sync_schedule`, `list_salesforce_sync_owners`, `set_salesforce_reminder` |
 | `prospecting` | `find_prospects`, `list_prospect_lists`, `get_prospect_list`, `update_prospect_list`, `remove_prospects`, `add_prospects`, `import_prospects`, `add_companies`, `delete_prospect_list` |
 | `workflows` (deal automation) | `list_workflow_templates`, `create_workflow_rule`, `update_workflow_rule`, `list_workflow_rules`, `simulate_workflow_rule`, `enable_workflow_rule`, `disable_workflow_rule`, `test_workflow_rule`, `list_workflow_runs`, `set_workflow_settings` |
-| `routing` | `list_routing_rules`, `create_routing_rule`, `simulate_routing`, `explain_routing`, `routing_history`, pools and rep pause tools |
+| `routing` | `list_routing_rules`, `get_routing_rule`, `create_routing_rule`, `update_routing_rule`, `delete_routing_rule`, `reorder_routing_rules`, `list_routing_pools`, `create_routing_pool`, `update_routing_pool`, `delete_routing_pool`, `pause_routing_rep`, `resume_routing_rep`, `simulate_routing`, `explain_routing`, `routing_history`, `reroute_leads` |
 | `sync` (email, calendar, note takers) | `list_sync_connections`, `get_connect_link`, `sync_now`, `get_sync_settings`, `list_privacy_rules`, `add_privacy_rule`, `create_note_taker_inbox`, `disconnect_sync_account` |
 | `records` | `delete_record`, `list_deleted_records`, `restore_record` |
-| `workspace` | `list_workspaces`, `switch_workspace`, `create_teammate_invite`, `create_pipeline_share`, `start_workspace_claim`, `verify_domain`, `manage_custom_fields`, `capabilities_report` |
+| `workspace` | `list_workspaces`, `switch_workspace`, `create_teammate_invite`, `create_pipeline_share`, `start_workspace_claim`, `verify_domain`, `manage_custom_fields`, `manage_industries`, `set_account_industries`, `capabilities_report` |
 | `admin`, `security`, `support`, `billing` | Members and roles, audit log, SSO and security settings, feedback and support, plan and checkout links (owners and admins) |
 
 ## Error and status codes you will see
